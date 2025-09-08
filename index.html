@@ -38,18 +38,29 @@
       <div class="h-[200px]  md:h-[383px] w-[546px] bg-[url(./assets/hero-leaf2.png)] bg-no-repeat bg-contain bg-bottom mt-12"></div>
     </section>
     <!-- card -->
-    <section class="p-10 md:p-28">
+    <section class="p-10 md:p-20">
       <h1 class="text-center text-3xl font-bold mb-5">Choose Your Trees</h1>
-       <div class="flex justify-between flex-col md:flex-row">
+       <div class="grid gri-row md:grid-cols-5 gap-4">
         <div>
           <h1 class="font-bold text-xl my-4">Categories</h1>
           <ul id="cetagory" class="">
-            <li id="all">All Trees</li>
+            <li id="all" class="tree">All Trees</li>
           </ul>
         </div>
-        <div id="card" class="md:w-[900px] mx-7 my-10 grid gap-3 grid-cols-1 md:grid-cols-3">
+        <div id="card" class="my-10 grid gap-3 grid-cols-1 md:grid-cols-3 col-span-3">
         </div> 
-        <div></div>
+        <div class=" bg-white w-full rounded-lg p-4">
+          <h1 class="text-xl font-semibold">Your Cart</h1>
+          <div id="add-cart">
+            <!-- <div class="bg-[#F0FDF4] p-3 flex justify-between items-center rounded-lg my-4">
+            <div>
+              <h1 class="text-lg font-semibold">name</h1>
+              <h3>price</h3>
+            </div>
+            <i class="fa-regular fa-xmark" style="color: #1e662a;"></i>
+          </div> -->
+          </div>
+        </div>
        </div>
     </section>
     <!-- campain -->
@@ -71,15 +82,15 @@
       <section class="p-14 md:p-28 bg-[#CFF0DC]">
         <h1 class="text-center text-3xl font-bold mb-10">Our Impact</h1>
         <div class=" flex flex-col md:flex-row justify-between gap-12">
-          <div class="bg-white p-10 md:w-[516px] h-36 text-center rounded-lg">
+          <div class="bg-white p-10 md:w-[516px] h-36 text-center rounded-lg shadow-lg">
             <h1 class="font-bold text-[#15803D] text-2xl">500K+</h1>
             <h3 class="text-sm">Trees Planted</h3>
           </div>
-          <div class="bg-white p-10 md:w-[516px] h-36 text-center rounded-lg">
+          <div class="bg-white p-10 md:w-[516px] h-36 text-center rounded-lg shadow-lg">
             <h1 class="font-bold text-[#15803D] text-2xl">120+</h1>
             <h3 class="text-sm">Communities Involved</h3>
           </div>
-          <div class="bg-white p-10 md:w-[516px] h-36 text-center rounded-lg">
+          <div class="bg-white p-10 md:w-[516px] h-36 text-center rounded-lg shadow-lg">
             <h1 class="font-bold text-[#15803D] text-2xl">30+</h1>
             <h3 class="text-sm">Countries Reached</h3>
           </div>
