@@ -47,14 +47,14 @@
             <li id="all" class="tree">All Trees</li>
           </ul>
         </div>
-        <div id="card" class="my-10 grid gap-3 grid-cols-1 md:grid-cols-3 col-span-3">
+        <div id="card" class="mb-10 grid gap-3 grid-cols-1 md:grid-cols-3 col-span-3">
           <div id="snipper" class="flex justify-center items-center my-10 col-span-3">
             <div class="w-3 h-3 bg-gray-500 mx-2 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
             <div class="w-3 h-3 bg-blue-500 mx-2 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
             <div class="w-3 h-3 bg-gray-500 mx-2 rounded-full animate-bounce"></div>
           </div>
         </div> 
-        <div class=" bg-white w-full rounded-lg p-4">
+        <div class=" bg-white md:w-full rounded-lg p-4 shadow-lg">
           <h1 class="text-xl font-semibold">Your Cart</h1>
           <div id="add-cart">
           </div>
@@ -115,6 +115,12 @@
       <p class="text-sm invert">© 2025 Green Earth. All Rights Reserved.</p>
     </div>
   </footer>
+
+<dialog id="modal-dailog" class="modal">
+  <div id="modal-details" class="modal-box w-11/12 max-w-md bg-white p-5 rounded-lg shadow-lg">
+  </div>
+</dialog>
+
 
   <script src="./index.js"></script>
 </body>

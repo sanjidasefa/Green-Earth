@@ -19,8 +19,9 @@ arrow function in ES6 , providing a shorter syntax and diffrent way to handling 
 
 4) How does destructuring assignment work in ES6?
 Ans :
- destructuring assignment in ES6 is a feature that lets easily get values from arrays and objects and put them into a new variables . 
+ destructuring assignment in ES6 is a feature that lets easily get values from arrays and objects and put them into a new variables. 
 
 5) Explain template literals in ES6. How are they different from string concatenation?
 Ans :
-Template literals are ES6 strings enclosed in backticks (``) that allow for easy variable interpolation using ${} and multi-line strings, which is much cleaner and more readable than using the + operator for traditional string concatenation.
+Template literals are ES6 strings enclosed in backticks (``) that allow for easy variable interpolation using ${} and multi-line strings, 
+which is much cleaner and more readable than using the + operator for traditional string concatenation.

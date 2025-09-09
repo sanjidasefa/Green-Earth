@@ -2,6 +2,8 @@ const cetagory = document.getElementById('cetagory')
 const cards = document.getElementById('card')
 const all = document.getElementById('all')
 const addCart = document.getElementById('add-cart')
+const modalDetails = document.getElementById('modal-details')
+const modalaDialog = document.getElementById('modal-dailog')
 
 const catagory = ()=>{
   fetch("https://openapi.programming-hero.com/api/categories")
@@ -49,15 +51,15 @@ const plantCard = (card) =>{
   cards.innerHTML=''
   card.forEach(j =>{
     cards.innerHTML += `
-      <div id= '${j.id}' class="bg-white p-4 rounded-lg h-[450px] shadow-lg">
+      <div id= '${j.id}' class="bg-white p-4 rounded-lg gap-3 shadow-lg flex flex-col justify-between">
             <img src="${j.image}" alt="${j.name}" class="rounded-lg h-[180px] w-full object-cover">
             <h2 class="text-lg font-bold">${j.name}</h2>
-            <p class="my-3 text-sm">${j.description}</p>
-            <div class="my-3 flex justify-between items-center">
+            <p class=" text-sm">${j.description}</p>
+            <div class=" flex justify-between items-center">
               <h1 class="bg-[#DCFCE7] rounded-full text-[#15803D] py-1 px-3">${j.category}</h1>
               <h3 class="price font-bold text-lg">৳${j.price}</h3>
             </div>
-            <button class="bg-[#15803D] text-white rounded-full py-1 w-full" >Add to Cart</button>
+            <button class="bg-[#15803D] text-white rounded-full py-1 w-full mt-auto" >Add to Cart</button>
       </div>
     `
   })
@@ -92,13 +94,13 @@ if(all){
 
 let add = []
 cards.addEventListener('click',(e)=>{
-  alert("selected tree's added in your cart section ")
   if(e.target.innerText === 'Add to Cart'){
     cart(e)
+    alert("selected tree's added in your cart section ")
   }
-  // if(e.target.tagName === 'H2'){
-  //   modal(e)
-  // }
+  if(e.target.tagName === 'H2'){
+    modal(e)
+  }
 })
 const cart = (e)=>{
   const name = e.target.parentNode.children[1].innerText
@@ -142,7 +144,32 @@ add = change;
 yourCart(add)
 }
 
-// const modal = (e)=>{
-//   const id = e.target.parentNode.id
-//   console.log(id)
-// }
+const modal = (e)=>{
+  const id = e.target.parentNode.id
+  fetch(`https://openapi.programming-hero.com/api/plant/${id}`)
+  .then(res=> res.json())
+  .then(data=>{
+  console.log(data)
+  showModal(data.plants)
+  })
+  .catch(err => {
+    console.log(err)
+  })
+}
+const showModal = (plants)=>{
+modalDetails.innerHTML=""
+modalaDialog.showModal()
+modalDetails.innerHTML+=`
+<h1 class="font-bold text-xl my-3">Name : ${plants.name}</h1>
+    <img src="${plants.image}" alt="${plants.name}" class="rounded-lg w-full max-h-44">
+    <h2 class="font-bold text-lg my-2">Category: ${plants.category} </h2>
+    <h3 class="font-bold text-lg">Price: ${plants.price}</h3>
+    <p class=" text-sm my-2">description : ${plants.description}</p> 
+    <div class="modal-action">
+      <form method="dialog">
+        <!-- if there is a button in form, it will close the modal -->
+        <button class="btn bg-gray-300 hover:bg-green-400 text-black">Close</button>
+      </form>
+    </div>
+`
+}
